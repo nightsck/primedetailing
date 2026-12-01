@@ -221,6 +221,33 @@ p { margin: 0 0 1em; }
 .hero3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; opacity: 0; transition: opacity .9s ease; }
 .lacquer.is-3d-ready .hero3d-canvas { opacity: 1; }
 .lacquer.is-3d-ready::before, .lacquer.is-3d-ready::after { opacity: 0; transition: opacity .6s; }
+/* Standbild bei „Bewegung reduzieren“ */
+.lacquer img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: 1; }
+.lacquer.is-static::before, .lacquer.is-static::after { display: none; }
+
+/* Vorher/Nachher auf dem 3D-Lack: unsichtbarer Range-Regler über der Fläche */
+.ba3d { position: absolute; z-index: 2; --pos: 50%; opacity: 0; transition: opacity .6s .3s; pointer-events: none; }
+.ba3d.is-on { opacity: 1; }
+.ba3d input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; pointer-events: auto; touch-action: pan-y; }
+.ba3d-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent); pointer-events: none; }
+.ba3d-knob { position: absolute; top: 46%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  background: var(--gold) center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316120a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E");
+  box-shadow: 0 6px 18px -4px rgba(0,0,0,.7), 0 0 0 4px rgba(212,164,58,.18); }
+.ba3d:has(input:focus-visible) .ba3d-knob { outline: 2px solid #fff; outline-offset: 3px; }
+.ba3d-tag { position: absolute; top: 46%; transform: translateY(-50%); font-size: 11.5px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: #e9e6df;
+  background: rgba(8, 9, 11, .7); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 4px 9px; pointer-events: none; white-space: nowrap; }
+.ba3d-before { right: calc(100% - var(--pos) + 26px); }
+.ba3d-after { left: calc(var(--pos) + 26px); }
+@media (max-width: 959px) { .ba3d-knob, .ba3d-tag { top: 70%; } }
+
+/* Tilt auf Paketkarten (nur Maus, siehe main.js) */
+.pkg.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.pkg.tilt.is-tilting { transition: transform .12s linear; }
+.pkg.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(230,185,78,.10), transparent 45%); }
+.pkg.tilt.is-tilting::after { opacity: 1; }
+/* Dezente Parallax im Hero (nur Desktop) */
+@media (min-width: 960px) { .showcase .lacquer, .showcase .pricetag { translate: 0 var(--py, 0px); } }
 
 .pricetag {
   position: absolute; left: 0; bottom: 0; z-index: 3;

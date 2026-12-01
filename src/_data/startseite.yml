@@ -5,6 +5,7 @@ hero:
   text: "Handwäsche, Innenreinigung, Politur und Keramikversiegelung – direkt bei Ihnen vor Ort. Mit festen Paketpreisen statt Überraschungen."
   bild: ""          # optional: eigenes Foto (Hochformat ca. 4:5). Leer = Lack-Grafik
   dreid: "a"        # 3D im Hero: "a" = Auto-Modell, "b" = Lackwelle, "aus" = Lack-Grafik
+  dreid_vergleich: true   # nur bei "a": Vorher/Nachher-Regler auf dem Lack
   hinweis_titel: "2-Stufen-Politur"
   hinweis_text: "Entfernt 80–90 % der Kratzer"
   fakten:

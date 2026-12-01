@@ -5,6 +5,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { addBeforeAfter, createSlider } from "./before-after.js";
 import { isMobile, createRenderer, studioEnvironment, createCamera, bindResize, createInput, startLoop, reveal } from "./core.js";
 
 const PAINT = /^Paint/;
@@ -41,6 +42,9 @@ export async function init(host, modelUrl) {
     color: 0x040405, metalness: 0.55, roughness: 0.32,
     clearcoat: 1, clearcoatRoughness: 0.025, envMapIntensity: 1.25,
   });
+  const vn = new URLSearchParams(location.search).get("vn");
+  const withBA = vn ? vn === "1" : host.dataset.ba === "1";
+  const ba = withBA ? addBeforeAfter(paint) : null;
   car.traverse((o) => {
     if (!o.isMesh) return;
     const name = o.material?.name || "";
@@ -67,15 +71,17 @@ export async function init(host, modelUrl) {
     camera.position.set(0, size.y * 0.5 + dist * 0.2, dist);
     camera.lookAt(0, size.y * 0.42, 0);
     // Bild nach oben schieben, weil unten das Preisschild liegt
-    const shift = isMobile ? 0.1 : 0.16;
+    const shift = isMobile ? 0.0 : 0.16;
     camera.setViewOffset(w, h, 0, h * shift, w, h);
+    if (ba) ba.uRes.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
   });
+  if (ba) { ba.uOn.value = 1; createSlider(host, ba); }
 
   const input = createInput(host);
   let angle = -0.6;
   startLoop(host, (dt) => {
     input.update(0.06);
-    angle += dt * 0.12;                                  // langsame Drehung
+    angle += dt * (ba ? 0.05 : 0.12);                     // langsame Drehung (beim Vergleich langsamer)
     rig.rotation.y = angle + input.x * 0.35 + input.scroll * 1.2;
     rig.rotation.x = input.y * 0.04;
     rim.position.x = 4 + input.x * 3;                    // Gold-Kante wandert mit der Maus

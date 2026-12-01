@@ -36,7 +36,7 @@ layout: base.njk
     </div>
 
     <div class="showcase">
-      <div class="lacquer{% if h.bild %} has-photo{% endif %}" aria-hidden="true"{% if h.dreid and h.dreid != "aus" and not h.bild %} data-hero3d="{{ h.dreid }}" data-model="/assets/3d/car.glb"{% endif %}>
+      <div class="lacquer{% if h.bild %} has-photo{% endif %}" aria-hidden="true"{% if h.dreid and h.dreid != "aus" and not h.bild %} data-hero3d="{{ h.dreid }}" data-model="/assets/3d/car.glb"{% if h.dreid_vergleich %} data-ba="1"{% endif %}{% endif %}>
         {%- if h.bild %}<img class="photo" src="{{ h.bild }}" alt="" width="1200" height="1500" fetchpriority="high">{% endif %}
       </div>
       <a class="pricetag" href="#preise" aria-label="Beliebte Pakete – alle Preise ansehen">

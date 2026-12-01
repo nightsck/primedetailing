@@ -79,7 +79,11 @@ src/redirects/      Weiterleitungen der alten URLs (/about, /pricing …)
 Die Startseite zeigt im Hero eine Three.js-Szene (Feld `hero.dreid` in `startseite.yml`: `a` = Auto-Modell, `b` = Lackwelle, `aus` = Lack-Grafik). Zum Vergleichen geht auch `?3d=a`, `?3d=b` oder `?3d=aus` an der URL.
 
 - Quellcode: `3d/` (wird beim Build mit esbuild nach `src/assets/3d/` gebündelt, three.js kommt aus npm, kein CDN)
-- Startet erst nach dem Laden der Seite und wenn die Fläche sichtbar ist. Bei „Bewegung reduzieren“ oder ohne WebGL bleibt die Lack-Grafik.
+- Startet erst nach dem Laden der Seite und wenn die Fläche sichtbar ist.
+- Bei „Bewegung reduzieren“ erscheint ein Standbild (`src/assets/3d/poster-a.webp` / `poster-b.webp`). Ohne WebGL oder bei reinem Software-Rendering (keine Grafikkarte, z. B. Remote-Desktop, Lighthouse/PageSpeed) bleibt die Lack-Grafik.
+- Vorher/Nachher-Regler auf dem Lack (nur Variante A): Feld `hero.dreid_vergleich`. Zum Testen `?vn=1` / `?vn=0`.
+- Zum lokalen Testen ohne Grafikkarte: `?sw` an die URL hängen.
+- Standbilder neu erzeugen: Seite mit `?3d=a&vn=0` öffnen, Fläche ohne Preisschild als Bild speichern, als WebP ablegen.
 
 ### 3D-Modell: Quelle und Lizenz
 

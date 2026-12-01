@@ -143,6 +143,43 @@
     rev.forEach(function (el) { io.observe(el); });
   } else { rev.forEach(function (el) { el.classList.add("in"); }); }
 
+  // 3D-Feinschliff: Tilt auf Paketkarten + dezente Parallax im Hero.
+  // Nur mit Maus und ohne „Bewegung reduzieren“.
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fine) {
+    $$(".pkg").forEach(function (card) {
+      card.classList.add("tilt");
+      var raf = 0, ev = null;
+      var apply = function () {
+        raf = 0;
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - y) * 4).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      };
+      card.addEventListener("pointermove", function (e) { ev = e; card.classList.add("is-tilting"); if (!raf) raf = requestAnimationFrame(apply); });
+      card.addEventListener("pointerleave", function () {
+        card.classList.remove("is-tilting");
+        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    var hero = $(".hero"), lac = $(".showcase .lacquer"), tag = $(".showcase .pricetag");
+    if (hero && lac && tag && matchMedia("(min-width: 960px)").matches) {
+      var pr = 0;
+      var para = function () {
+        pr = 0;
+        var y = Math.max(0, Math.min(window.scrollY, hero.offsetHeight));
+        lac.style.setProperty("--py", (y * -0.05).toFixed(1) + "px");
+        tag.style.setProperty("--py", (y * -0.12).toFixed(1) + "px");
+      };
+      window.addEventListener("scroll", function () { if (!pr) pr = requestAnimationFrame(para); }, { passive: true });
+      para();
+    }
+  }
+
   // Vorher/Nachher-Regler
   var ba = $(".ba"), range = ba && $('input[type="range"]', ba);
   if (range) range.addEventListener("input", function () { ba.style.setProperty("--pos", range.value + "%"); });
