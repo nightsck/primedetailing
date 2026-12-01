@@ -73,3 +73,20 @@ src/redirects/      Weiterleitungen der alten URLs (/about, /pricing …)
 .pages.yml          Pages-CMS-Konfiguration
 .github/workflows/  Automatischer Build und Upload
 ```
+
+## 3D im Hero
+
+Die Startseite zeigt im Hero eine Three.js-Szene (Feld `hero.dreid` in `startseite.yml`: `a` = Auto-Modell, `b` = Lackwelle, `aus` = Lack-Grafik). Zum Vergleichen geht auch `?3d=a`, `?3d=b` oder `?3d=aus` an der URL.
+
+- Quellcode: `3d/` (wird beim Build mit esbuild nach `src/assets/3d/` gebündelt, three.js kommt aus npm, kein CDN)
+- Startet erst nach dem Laden der Seite und wenn die Fläche sichtbar ist. Bei „Bewegung reduzieren“ oder ohne WebGL bleibt die Lack-Grafik.
+
+### 3D-Modell: Quelle und Lizenz
+
+`src/assets/3d/car.glb` basiert auf **„Car Concept“** aus den Khronos glTF Sample Assets
+(https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept).
+
+- © 2024 Darmstadt Graphics Group GmbH, Modell und Texturen: Eric Chadwick
+- Lizenz: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+- Ursprung: „Free Concept Car 004“ von Unity Fan auf Sketchfab (Public Domain / CC0)
+- Geändert: Khronos-Logos, Nummernschild und Lenkrad-Emblem entfernt, Material-Varianten und Lack-Texturen entfernt, Geometrie vereinfacht, Texturen auf 1024 px (WebP) verkleinert, Meshopt-komprimiert (`3d/model-strip.mjs` + `gltf-transform optimize`). Lackfarbe wird im Browser auf Schwarz gesetzt.

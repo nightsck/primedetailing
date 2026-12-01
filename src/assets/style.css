@@ -217,6 +217,10 @@ p { margin: 0 0 1em; }
 @keyframes reflex { from { left: -50%; } to { left: 135%; } }
 .lacquer img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 .lacquer.has-photo::before { display: none; }
+/* 3D-Hero: Canvas liegt absolut in der Fläche → Größe steht vorher fest, kein CLS */
+.hero3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; opacity: 0; transition: opacity .9s ease; }
+.lacquer.is-3d-ready .hero3d-canvas { opacity: 1; }
+.lacquer.is-3d-ready::before, .lacquer.is-3d-ready::after { opacity: 0; transition: opacity .6s; }
 
 .pricetag {
   position: absolute; left: 0; bottom: 0; z-index: 3;
@@ -229,6 +233,8 @@ p { margin: 0 0 1em; }
 .pricetag:hover { transform: translateY(-2px); }
 @media (max-width: 959px) {
   .lacquer { aspect-ratio: auto; height: 190px; }
+  .lacquer[data-hero3d] { height: 300px; }
+  .lacquer[data-hero3d] ~ .pricetag { margin-top: -64px; }
   .pricetag { position: relative; width: auto; margin: -96px 14px 0; }
   .showcase-note { right: auto; left: 14px; top: 14px; max-width: calc(100% - 28px); }
 }
